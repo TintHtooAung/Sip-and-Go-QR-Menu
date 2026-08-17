@@ -1,0 +1,274 @@
+:root {
+  --paper: #f3eadc;
+  --paper-2: #fbf6ee;
+  --ink: #24170f;
+  --muted: #7b6756;
+  --line: #d8c4aa;
+  --caramel: #b08968;
+  --roast: #4a2c1c;
+  --wood: #1a100b;
+  --steam: #e7d3b8;
+  --radius: 28px;
+  --font-my: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+  --font-en: 'Fraunces', 'Times New Roman', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: var(--font-my);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #3a2418 0%, transparent 55%),
+    var(--wood);
+  line-height: 1.7;
+}
+
+#app {
+  min-height: 100svh;
+}
+
+.shell {
+  display: flex;
+  justify-content: center;
+  padding: 18px 12px 32px;
+}
+
+.menu-card {
+  width: min(100%, 440px);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 120px),
+    var(--paper);
+  border: 1px solid #c9b496;
+  border-radius: var(--radius);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 236, 210, 0.12) inset;
+}
+
+.hero {
+  padding: 36px 24px 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, #5a3a26 0%, var(--ink) 72%);
+  color: var(--paper-2);
+}
+
+.cup {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 10px;
+  fill: none;
+  stroke: var(--steam);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.steam {
+  opacity: 0.75;
+}
+
+.eyebrow,
+.hours,
+.item-en,
+.section-head span,
+.fine {
+  font-family: var(--font-en);
+  font-optical-sizing: auto;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--caramel);
+  text-transform: lowercase;
+}
+
+.hero h1 {
+  margin-top: 4px;
+  font-family: var(--font-en);
+  font-size: clamp(2.4rem, 8vw, 3rem);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  line-height: 1.05;
+}
+
+.tagline {
+  margin-top: 10px;
+  color: #f0e2cf;
+  font-size: 1.02rem;
+}
+
+.hours {
+  margin-top: 8px;
+  color: #cbb49a;
+  font-size: 0.78rem;
+}
+
+.cats {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--paper-2) 88%, white);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.cats::-webkit-scrollbar {
+  display: none;
+}
+
+.cat {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--roast);
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cat.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.section {
+  padding: 8px 20px 6px;
+  scroll-margin-top: 62px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.section-head span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.list {
+  list-style: none;
+}
+
+.item {
+  padding: 12px 0;
+  border-bottom: 1px dashed #e1d0b8;
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.item-copy {
+  min-width: 0;
+}
+
+.item-my {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.item-en {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+.dots {
+  flex: 1;
+  min-width: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1.5px dotted #cbb79a;
+}
+
+.price,
+.price-pair {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.price {
+  color: var(--roast);
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price-pair {
+  display: grid;
+  gap: 4px;
+}
+
+.price-opt {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.price-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.foot {
+  padding: 8px 24px 28px;
+  text-align: center;
+}
+
+.foot p {
+  color: var(--roast);
+}
+
+.fine {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 720px) {
+  .shell {
+    padding: 40px 16px;
+  }
+}
